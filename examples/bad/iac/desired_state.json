@@ -1,0 +1,58 @@
+{
+  "environments": {
+    "dev": {
+      "terraform": {
+        "required_version": "*",
+        "required_providers": {
+          "google": "*"
+        },
+        "backend": {
+          "type": "local",
+          "locking": false
+        },
+        "modules": [
+          {
+            "name": "network",
+            "source": "git::https://example.invalid/iac-modules.git//network",
+            "ref": "main"
+          }
+        ]
+      },
+      "baseline_tags": {
+        "owner": "platform",
+        "environment": "dev"
+      },
+      "network": {
+        "admin_ports_allowed_cidrs": ["0.0.0.0/0"]
+      }
+    },
+    "prod": {
+      "terraform": {
+        "required_version": ">= 1.6.0",
+        "required_providers": {
+          "google": "~> 5.20"
+        },
+        "backend": {
+          "type": "gcs",
+          "locking": true
+        },
+        "modules": [
+          {
+            "name": "network",
+            "source": "git::https://example.invalid/iac-modules.git//network",
+            "ref": "v2.3.1"
+          }
+        ]
+      },
+      "baseline_tags": {
+        "owner": "platform",
+        "data_classification": "pii",
+        "environment": "prod"
+      },
+      "network": {
+        "admin_ports_allowed_cidrs": ["10.0.0.0/8"]
+      }
+    }
+  }
+}
+

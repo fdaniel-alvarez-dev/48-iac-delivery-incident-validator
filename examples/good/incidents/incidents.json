@@ -1,0 +1,25 @@
+{
+  "incidents": [
+    {
+      "id": "INC-2026-02-10-001",
+      "severity": 2,
+      "started_at": "2026-02-10T14:05:00Z",
+      "detected_at": "2026-02-10T14:08:00Z",
+      "resolved_at": "2026-02-10T14:42:00Z",
+      "customer_impact": "Intermittent payment retries for a subset of clinics.",
+      "postmortem_url": "https://example.invalid/postmortems/INC-2026-02-10-001",
+      "runbook_used": "incident-response-boring-failures"
+    },
+    {
+      "id": "INC-2026-02-21-002",
+      "severity": 3,
+      "started_at": "2026-02-21T09:11:00Z",
+      "detected_at": "2026-02-21T09:20:00Z",
+      "resolved_at": "2026-02-21T10:05:00Z",
+      "customer_impact": "Delayed background sync; no data loss.",
+      "postmortem_url": null,
+      "runbook_used": "incident-response-boring-failures"
+    }
+  ]
+}
+

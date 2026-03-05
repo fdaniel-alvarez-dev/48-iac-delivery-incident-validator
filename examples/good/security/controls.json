@@ -1,0 +1,21 @@
+{
+  "context": {
+    "compliance": ["soc2_type2", "hipaa_aware"],
+    "cloud": "gcp",
+    "data_types": ["pii", "payments_metadata"]
+  },
+  "controls": {
+    "secrets_management": {
+      "allowed_sources": ["env", "secret_manager"],
+      "inline_secrets_allowed": false
+    },
+    "audit_logging": {
+      "enabled": true
+    },
+    "encryption": {
+      "at_rest": true,
+      "in_transit": true
+    }
+  }
+}
+
